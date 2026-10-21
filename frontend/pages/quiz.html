@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COSMOX | Space Quiz</title>
+
+    <link rel="stylesheet" href="../css/quiz.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>COSMOX</h2>
+
+        <div>
+            <a href="index.html">Home</a>
+            <a href="index.html#planets">Planets</a>
+            <a href="index.html#missions">Missions</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </nav>
+
+
+    <main class="quiz-container">
+
+        <div class="quiz-header">
+
+            <p class="quiz-label">COSMOX CHALLENGE</p>
+
+            <h1>Space Explorer Quiz</h1>
+
+            <p>
+                Test your knowledge of planets, space and the universe.
+            </p>
+
+        </div>
+
+
+        <div class="quiz-card">
+
+            <div class="quiz-top">
+
+                <span id="question-number">
+                    Question 1 of 10
+                </span>
+
+                <span id="score">
+                    Score: 0
+                </span>
+
+            </div>
+
+
+            <div class="progress-container">
+
+                <div id="progress-bar"></div>
+
+            </div>
+
+
+            <h2 id="question">
+                Loading question...
+            </h2>
+
+
+            <div id="options" class="options">
+
+                <!-- Options will appear here -->
+
+            </div>
+
+
+            <button id="next-btn" class="next-btn">
+                Next Question →
+            </button>
+
+        </div>
+
+
+     <div id="result-container" class="result-container">
+
+    <div class="result-icon">🏆</div>
+
+    <p class="result-label">MISSION COMPLETED</p>
+
+    <h1>Quiz Completed!</h1>
+
+    <div class="result-score-card">
+
+        <p class="score-title">YOUR FINAL SCORE</p>
+
+        <h2 id="final-score">
+            0 / 10
+        </h2>
+
+        <p id="percentage">
+            0% Accuracy
+        </p>
+
+    </div>
+
+    <div class="explorer-level-card">
+
+        <p>EXPLORER LEVEL</p>
+
+        <h3 id="result-level">
+            Space Beginner
+        </h3>
+
+    </div>
+
+    <p id="result-message">
+        Great job, Explorer!
+    </p>
+
+
+    <div class="result-buttons">
+
+        <button
+            class="dashboard-btn"
+            onclick="location.href='dashboard.html'">
+
+            🚀 Go to Dashboard
+
+        </button>
+
+
+        <button
+            class="retry-btn"
+            onclick="location.reload()">
+
+            🔄 Try Again
+
+        </button>
+
+    </div>
+
+</div>
+
+    </main>
+
+
+    <script src="../js/quiz.js"></script>
+
+</body>
+
+</html>

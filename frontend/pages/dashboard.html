@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>COSMOX | Explorer Dashboard</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         DASHBOARD NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            COSMOX 🚀
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+
+            <li>
+                <a href="index.html#planets">
+                    Planets
+                </a>
+            </li>
+
+
+            <li>
+                <a href="index.html#missions">
+                    Missions
+                </a>
+            </li>
+
+
+            <li>
+                <a href="index.html#gallery">
+                    Gallery
+                </a>
+            </li>
+
+
+            <li>
+                <a href="index.html#contact">
+                    Contact
+                </a>
+            </li>
+
+
+            <li>
+
+                <button
+                    id="logoutBtn"
+                    class="logout-btn">
+
+                    Logout
+
+                </button>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- =========================
+         DASHBOARD MAIN
+    ========================== -->
+
+    <main class="dashboard">
+
+
+        <!-- =========================
+             HERO / WELCOME
+        ========================== -->
+
+        <section class="dashboard-hero">
+
+
+            <div class="dashboard-hero-content">
+
+                <span class="dashboard-label">
+                    COSMOX EXPLORER
+                </span>
+
+
+                <h1>
+
+                    Welcome,
+
+                    <span id="userName">
+                        Explorer
+                    </span>
+
+                    🚀
+
+                </h1>
+                    <button id="editProfileBtn" class="edit-profile-btn">
+                        ✏️ Edit Profile
+                    </button>
+
+                <p>
+
+                    Continue your journey through the universe,
+                    discover new worlds and explore the unknown.
+
+                </p>
+
+            </div>
+
+
+
+          <div class="explorer-level">
+
+    <span>
+        Explorer Level
+    </span>
+
+    <strong id="explorerLevel">
+        Space Beginner
+    </strong>
+
+    <div class="progress-container">
+
+        <div class="progress-info">
+            <span>Explorer Progress</span>
+            <span id="progressPercent">0%</span>
+        </div>
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+        </section>
+
+        <!-- EDIT PROFILE MODAL -->
+
+<div id="editProfileModal" class="edit-profile-modal">
+
+    <div class="edit-profile-content">
+
+        <button id="closeEditProfile" class="edit-profile-close">
+            &times;
+        </button>
+
+        <h2>Edit Profile</h2>
+
+        <form id="editProfileForm">
+
+            <div class="form-group">
+                <label for="editName">Name</label>
+                <input type="text" id="editName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editEmail">Email</label>
+                <input type="email" id="editEmail" required>
+            </div>
+
+            <button type="submit" class="login-button">
+                Save Changes
+            </button>
+
+            <p id="editProfileMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+        <!-- =========================
+             STATISTICS
+        ========================== -->
+
+        <section class="dashboard-stats">
+
+
+            <!-- FAVORITE PLANETS -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    🪐
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Favorite Planets
+                    </h3>
+
+
+                    <strong id="favoritePlanets">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FAVORITE MISSIONS -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    🚀
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Favorite Missions
+                    </h3>
+
+
+                    <strong id="favoriteMissions">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- FAVORITE GALLERY -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                     🌌
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Favorite Gallery
+                    </h3>
+
+
+                     <strong id="favoriteGallery">
+                        0
+                     </strong>
+
+                </div>
+
+            </div>
+
+            <!-- EXPLORATIONS -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    🔭
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Explorations
+                    </h3>
+
+
+                    <strong id="explorationCount">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUIZ SCORE -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    🧠
+                </div>
+
+
+                <div>
+
+                    <h3>
+                        Quiz Score
+                    </h3>
+
+
+                    <strong id="quizScore">
+                        0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             SPACE COLLECTION
+        ========================== -->
+
+        <section class="dashboard-section">
+
+
+            <div class="section-heading">
+
+                <span>
+                    EXPLORE & DISCOVER
+                </span>
+
+
+                <h2>
+                    Your Space Collection
+                </h2>
+
+
+                <p>
+
+                    Explore the universe and build your personal
+                    collection of cosmic discoveries.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="collection-grid">
+
+
+                <!-- PLANETS -->
+
+                <div class="collection-card">
+
+                    <div class="collection-icon">
+                        🪐
+                    </div>
+
+
+                    <h3>
+                        Favorite Planets
+                    </h3>
+
+
+                    <p>
+
+                        Discover fascinating worlds across
+                        our solar system.
+
+                    </p>
+
+
+                    <button
+                        onclick="window.location.href='index.html#planets'">
+
+                        Explore Planets →
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- MISSIONS -->
+
+                <div class="collection-card">
+
+                    <div class="collection-icon">
+                        🚀
+                    </div>
+
+
+                    <h3>
+                        Space Missions
+                    </h3>
+
+
+                    <p>
+
+                        Explore humanity's greatest missions
+                        beyond Earth.
+
+                    </p>
+
+
+                    <button
+                        onclick="window.location.href='index.html#missions'">
+
+                        Explore Missions →
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- GALLERY -->
+
+                <div class="collection-card">
+
+                    <div class="collection-icon">
+                        🌌
+                    </div>
+
+
+                    <h3>
+                        Space Gallery
+                    </h3>
+
+
+                    <p>
+
+                        Discover stunning galaxies, nebulae
+                        and cosmic phenomena.
+
+                    </p>
+
+
+                    <button
+                        onclick="window.location.href='index.html#gallery'">
+
+                        Open Gallery →
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             EXPLORATION HISTORY
+        ========================== -->
+
+        <section
+            class="dashboard-section history-section">
+
+
+            <div class="section-heading">
+
+                <span>
+                    YOUR JOURNEY
+                </span>
+
+
+                <h2>
+                    Exploration History 🔭
+                </h2>
+
+
+                <p>
+
+                    Keep track of the worlds and missions
+                    you've explored.
+
+                </p>
+
+            </div>
+
+
+
+            <div
+                class="history-box"
+                id="explorationHistory">
+
+                <p class="no-exploration">
+
+                    🌌 No explorations yet.
+                    Start exploring COSMOX!
+
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =========================
+             SPACE QUIZ
+        ========================== -->
+
+        <section
+            class="dashboard-section quiz-section">
+
+
+            <div class="quiz-content">
+
+                <span>
+                    TEST YOUR KNOWLEDGE
+                </span>
+
+
+                <h2>
+
+                    How much do you know about space? 🧠
+
+                </h2>
+
+
+                <p>
+
+                    Challenge yourself with our space quiz
+                    and increase your Explorer level.
+
+                </p>
+
+
+                <button id="quizButton">
+
+                    Take Space Quiz 🚀
+
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================
+         DASHBOARD JAVASCRIPT
+    ========================== -->
+
+    <script src="../js/dashboard.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmox - Space Explorer</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+
+    <div class="logo">
+        COSMIC
+    </div>
+
+    <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#planets">Planets</a></li>
+    <li><a href="#missions">Missions</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="login.html">Login</a></li>
+<li><a href="signup.html">Sign Up</a></li>
+</ul>
+</nav>     
+ 
+  <section id="home" class="hero">
+
+    <div class="hero-text">
+        <h1>Explore the Universe</h1>
+
+        <p>
+            Discover planets, galaxies, black holes and the mysteries of space through Cosmox.
+        </p>
+
+        <button>Get Started</button>
+        <button>Learn More</button>
+    </div>    
+    <div class="hero-image">
+    <img src="../../assets/images/rocket.png" alt="Rocket">
+</div>
+
+</section>
+<section class="about" id="about">
+
+    <h2>About COSMOX</h2>
+
+    <p>
+        COSMOX is a modern space exploration website where users can discover
+        planets, galaxies, space missions, and the latest astronomy news.
+    </p>
+
+</section>
+<section id="planets" class="planets">
+
+    <h2>Explore Planets</h2>
+
+    <div class="planet-container">
+
+        <div class="planet-card" onclick="openPlanet('earth')">
+            <img src="../../assets/images/earth.png" alt="Earth">
+
+            <h3>Earth 🌍</h3>
+
+            <p>Our beautiful blue planet.</p>
+
+            <button class="favorite-btn"
+                data-planet="Earth"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+
+        <div class="planet-card" onclick="openPlanet('mars')">
+            <img src="../../assets/images/mars.png" alt="Mars">
+
+            <h3>Mars 🔴</h3>
+
+            <p>The red planet of the solar system.</p>
+
+            <button class="favorite-btn"
+                data-planet="Mars"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+
+        <div class="planet-card" onclick="openPlanet('jupiter')">
+            <img src="../../assets/images/jupiter.png" alt="Jupiter">
+
+            <h3>Jupiter 🪐</h3>
+
+            <p>The largest planet in our solar system.</p>
+
+            <button class="favorite-btn"
+                data-planet="Jupiter"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+
+       <!-- 🌙 MOON -->
+<div class="planet-card" onclick="openPlanet('moon')">
+
+    <img src="../../assets/images/moon.jpg" alt="Moon">
+
+    <h3>Moon 🌙</h3>
+
+    <p>Earth's natural satellite and our closest celestial neighbor.</p>
+
+    <button class="favorite-btn"
+        data-planet="Moon"
+        onclick="event.stopPropagation();">
+        ❤️ Add to Favorites
+    </button>
+
+</div>
+        
+
+    </div>
+
+</section>
+<section class="missions" id="missions">
+
+    <h2>Space Missions</h2>
+
+    <div class="mission-container">
+
+        <div class="mission-card">
+            <img src="../../assets/images/apollo11.jpg" alt="Apollo 11">
+            <h3>Apollo 11</h3>
+            <p>The first mission that landed humans on the Moon in 1969.</p>
+            <a href="mission-details.html?mission=apollo">Read More</a>
+            <button class="favorite-mission-btn" data-mission="Apollo 11">
+    ❤️ Add to Favorites
+</button>
+        </div>
+
+        <div class="mission-card">
+            <img src="../../assets/images/mars-rover.jpg" alt="Mars Rover">
+            <h3>Mars Rover</h3>
+            <p>Exploring the surface of Mars to search for signs of ancient life.</p>
+            <a href="mission-details.html?mission=mars">Read More</a>
+            <button class="favorite-mission-btn" data-mission="Mars Rover">
+    ❤️ Add to Favorites
+</button>
+        </div>
+
+        <div class="mission-card">
+            <img src="../../assets/images/artemis.jpg" alt="Artemis">
+            <h3>Artemis</h3>
+            <p>NASA's mission to return humans to the Moon and prepare for Mars.</p>
+            <a href="mission-details.html?mission=artemis" class="read-more"> Read More</a>
+            <button class="favorite-mission-btn" data-mission="Artemis">
+    ❤️ Add to Favorites
+</button>
+        </div>
+
+    </div>
+
+</section>
+<section id="gallery" class="gallery">
+
+    <h2>Space Gallery</h2>
+
+    <div class="gallery-container">
+
+        <div class="gallery-item"
+             onclick="openGallery('galaxy')">
+            <img src="../../assets/images/galaxy.jpg" alt="Galaxy">
+            <h3>Galaxy</h3>
+            <p>Explore the vast collection of stars and cosmic systems.</p>
+            <button class="favorite-gallery-card-btn"
+                data-gallery="Galaxy"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+        <div class="gallery-item"
+             onclick="openGallery('nebula')">
+            <img src="../../assets/images/nebula.jpg" alt="Nebula">
+            <h3>Nebula</h3>
+            <p>A spectacular cloud of gas and dust in deep space.</p>
+            <button class="favorite-gallery-card-btn"
+                data-gallery="Nebula"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+        <div class="gallery-item"
+             onclick="openGallery('moon')">
+            <img src="../../assets/images/moon.jpg" alt="Moon">
+            <h3>Moon</h3>
+            <p>Earth's natural satellite and a major destination for exploration.</p>
+            <button class="favorite-gallery-card-btn"
+                data-gallery="Moon"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+        <div class="gallery-item"
+             onclick="openGallery('saturn')">
+            <img src="../../assets/images/saturn.jpg" alt="Saturn">
+            <h3>Saturn</h3>
+            <p>The gas giant famous for its spectacular ring system.</p>
+            <button class="favorite-gallery-card-btn"
+                data-gallery="Saturn"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+        <div class="gallery-item"
+             onclick="openGallery('astronaut')">
+            <img src="../../assets/images/astronaut.jpg" alt="Astronaut">
+            <h3>Astronaut</h3>
+            <p>Humans exploring the universe beyond Earth.</p>
+            <button class="favorite-gallery-card-btn"
+                data-gallery="Astronaut"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+        <div class="gallery-item"
+             onclick="openGallery('earth')">
+            <img src="../../assets/images/earth-space.jpg" alt="Earth from Space">
+            <h3>Earth from Space</h3>
+            <p>Our home planet viewed from the vastness of space.</p>
+            <button class="favorite-gallery-card-btn"
+                data-gallery="Earth from Space"
+                onclick="event.stopPropagation();">
+                ❤️ Add to Favorites
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<div id="galleryModal" class="gallery-modal">
+
+    <div class="gallery-modal-content">
+
+        <button class="gallery-close" onclick="closeGallery()">
+            &times;
+        </button>
+
+        <img id="galleryModalImage" src="" alt="">
+
+        <div class="gallery-information">
+
+            <h2 id="galleryModalTitle"></h2>
+
+            <p id="galleryModalDescription"></p>
+
+            <div class="gallery-facts">
+
+                <p><strong>Type:</strong>
+                    <span id="galleryModalType"></span>
+                </p>
+
+                <p><strong>Key Fact:</strong>
+                    <span id="galleryModalFact"></span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<section id="contact" class="contact">
+
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+
+    <input
+        type="text"
+        id="name"
+        placeholder="Your Name"
+        required
+    >
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Your Email"
+        required
+    >
+
+    <textarea
+        id="message"
+        placeholder="Your Message"
+        required
+    ></textarea>
+
+    <button type="submit">Send Message</button>
+
+</form>
+
+<p id="formMessage"></p>
+
+</section>
+ 
+   <footer>
+    <p>© 2026 Cosmox | Explore the Universe 🚀</p>
+</footer>
+<button id="topBtn">↑</button>
+<script src="../js/script.js"></script>
+</body>
+</html>
