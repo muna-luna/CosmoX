@@ -2,6 +2,54 @@
 // COSMOX - Main JavaScript
 // ===============================
 
+// Toast notification (alert-এর বদলে)
+(function () {
+  const style = document.createElement("style");
+  style.textContent = `
+    #toast-container {
+      position: fixed; top: 20px; right: 20px;
+      z-index: 99999; display: flex;
+      flex-direction: column; gap: 10px;
+    }
+    .toast {
+      background: rgba(20, 20, 40, 0.95);
+      color: #fff; padding: 14px 20px;
+      border-radius: 10px; border-left: 4px solid #4da3ff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      max-width: 300px; font-size: 15px;
+      opacity: 0; transform: translateX(40px);
+      transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(0); }
+    @media (max-width: 480px) {
+      #toast-container { left: 10px; right: 10px; top: 10px; }
+      .toast { max-width: 100%; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  const container = document.createElement("div");
+  container.id = "toast-container";
+  document.body.appendChild(container);
+
+  window.showToast = function (message) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => toast.classList.add("show"), 10);
+    setTimeout(() => {
+      toast.classList.remove("show");
+      setTimeout(() => toast.remove(), 300);
+    }, 3000);
+  };
+
+  // সব alert() এখন toast হয়ে যাবে
+  window.alert = function (message) {
+    window.showToast(message);
+  };
+})();
+
 
 // ===============================
 // Hero Buttons
