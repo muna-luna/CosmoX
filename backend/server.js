@@ -1631,7 +1631,21 @@ app.post("/api/explorations", async (req, res) => {
         });
     }
 });
+// ==============================================
+// 404 PAGE 
+// ==============================================
 
+app.use((req, res) => {
+    if (req.originalUrl.startsWith("/api")) {
+        return res.status(404).json({
+            success: false,
+            message: "API route not found."
+        });
+    }
+    res.status(404).sendFile(
+        path.join(__dirname, "../frontend/pages/404.html")
+    );
+});
  
 // ==========================================
 // START SERVER
