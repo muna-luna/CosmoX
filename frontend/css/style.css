@@ -526,9 +526,12 @@ footer p{
     }
 
     .hero button{
-        display:block;
-        width:80%;
-        margin:15px auto;
+    display:block;
+    width:auto;
+    min-width:140px;
+    padding:12px 28px;
+    margin:15px auto;
+    white-space:nowrap;
     }
 
 }
@@ -2301,4 +2304,115 @@ background: rgba(255, 255, 255, 0.045);
     margin-top: 12px;
     color: #cbd5e1;
     font-size: 14px;
+}
+/* Mobile fix: Login & Signup */
+@media (max-width: 600px) {
+  * { box-sizing: border-box; }
+  html, body { overflow-x: hidden; }
+
+  .login-page {
+    padding: 20px 14px;
+    width: 100%;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 24px 18px;
+  }
+
+  .login-card h1 { font-size: 28px; }
+
+  .form-group {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .form-group input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .login-card button {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  footer { padding-bottom: 70px; }
+}
+/* Login & Signup: লিংকের রঙ ঠিক করা */
+.login-page a,
+.login-page a:link,
+.login-page a:visited {
+  color: #7dc4ff !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-page a:hover {
+  color: #ffffff !important;
+  text-decoration: underline;
+}
+
+.login-page p {
+  color: #ffffff;
+}
+
+.login-page a[href*="index"] {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  padding: 10px 16px;
+  border: 1px solid #7dc4ff;
+  border-radius: 25px;
+}
+
+.login-page a[href*="index"]:hover {
+  background: #4da3ff;
+  color: #ffffff !important;
+  text-decoration: none;
+}
+/* Password চোখের বাটন ঠিক করা */
+.password-box {
+  position: relative;
+  width: 100%;
+}
+
+.password-box input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.login-card .password-box #togglePassword,
+#togglePassword {
+  width: auto !important;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent !important;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+/* Remember me ঠিক করা */
+.login-card input[type="checkbox"] {
+  width: auto !important;
+  max-width: none;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+}
+
+.login-card label:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Back to COSMOX লেখা উজ্জ্বল */
+.login-page a[href*="index"] {
+  color: #ffffff !important;
+  background: rgba(10, 25, 50, 0.65);
 }
