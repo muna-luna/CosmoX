@@ -155,31 +155,6 @@ nav h2{
     letter-spacing:2px;
 }
 
-@keyframes float{
-    0%{
-        transform:translateY(0);
-    }
-
-    50%{
-        transform:translateY(-20px);
-    }
-
-    100%{
-        transform:translateY(0);
-    }
-}
-
-@keyframes fadeIn{
-    from{
-        opacity:0;
-        transform:translateX(-40px);
-    }
-
-    to{
-        opacity:1;
-        transform:translateX(0);
-    }
-}
 .planets{
     padding:100px 60px;
     text-align:center;
@@ -264,9 +239,6 @@ form button{
     transform: scale(1.05);
 }
 .contact form{
-    max-width: 500px;
-    margin: 30px auto;
-}.contact form{
     max-width: 500px;
     margin: 30px auto;
 }
@@ -396,6 +368,8 @@ footer p{
     color:white;
     transition:0.3s;
     box-shadow:0 0 20px rgba(56,189,248,0.15);
+    display:flex;
+    flex-direction:column;
 }
 
 .mission-card:hover{
@@ -411,20 +385,34 @@ footer p{
     line-height:1.7;
 }
 
-.mission-card button{
-    margin-top:20px;
-    padding:10px 20px;
-    border:none;
+.mission-card a,
+.mission-card button,
+.planet-card button,
+.gallery-container button{
+    display:block;
+    width:100%;
+    margin-top:12px;
+    padding:12px 20px;
+    border:1px solid #38bdf8;
     border-radius:25px;
-    background:#38bdf8;
-    color:white;
+    background:transparent;
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    text-align:center;
+    text-decoration:none;
     cursor:pointer;
     transition:0.3s;
 }
 
-.mission-card button:hover{
-    background:#0ea5e9;
+.mission-card a:hover,
+.mission-card button:hover,
+.planet-card button:hover,
+.gallery-container button:hover{
+    background:#38bdf8;
+    color:#05070f;
 }
+
 .mission-card img{
     width:100%;
     height:180px;
@@ -693,19 +681,28 @@ html {
     font-size:17px;
 }
 
-.back-button{
-    display:inline-block;
-    margin-top:45px;
-    padding:12px 25px;
-    border-radius:25px;
-    text-decoration:none;
-    color:white;
-    background:rgba(255,255,255,0.12);
-    border:1px solid rgba(255,255,255,0.2);
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  color: white;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 28px;
+  z-index: 9999;
+  cursor: pointer;
 }
 
-.back-button:hover{
-    transform:translateY(-3px);
+.back-button:hover {
+  background: #5ee6d0;
+  color: #05070f;
 }
 
 @media(max-width:768px){
@@ -731,41 +728,16 @@ html {
     }
 
 }
+/* =========================================
+   COSMOX GALLERY - PROFESSIONAL POPUP
+========================================= */
+
+/* Gallery cards */
 .gallery-container img {
     cursor: pointer;
     transition: transform 0.3s ease;
 }
 
-.gallery-container img:hover {
-    transform: scale(1.05);
-}
-
-.gallery-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background: rgba(0, 0, 0, 0.9);
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
-}
-
-.gallery-modal img {
-    max-width: 90%;
-    max-height: 85vh;
-    object-fit: contain;
-    border-radius: 12px;
-}
-
-.gallery-close {
-    position: absolute;
-    top: 20px;
-    right: 35px;
-    color: white;
-    font-size: 45px;
-    cursor: pointer;
-}
 .gallery-item {
     cursor: pointer;
 }
@@ -777,106 +749,72 @@ html {
 .gallery-item:hover img {
     transform: scale(1.05);
 }
-
-
-/* Gallery Popup */
-
-.gallery-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-
-    background: rgba(0, 0, 0, 0.88);
-
-    align-items: center;
-    justify-content: center;
-
-    padding: 30px;
+/* Gallery popup: full page, like mission */
+.gallery-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    top:80px;
+    z-index:1001;
+    overflow-y:auto;
+    background:#05070f;
 }
-
-
-.gallery-modal-content {
-    position: relative;
-
-    width: min(900px, 95%);
-
-    max-height: 90vh;
-
-    overflow-y: auto;
-
-    background: #11182f;
-
-    border-radius: 20px;
-
-    padding: 25px;
-
-    text-align: center;
-
-    box-shadow: 0 0 40px rgba(80, 150, 255, 0.3);
+.gallery-modal-content{
+    position:relative;
+    width:100%;
+    max-width:900px;
+    margin:0 auto;
+    padding:30px 20px 40px;
+    text-align:center;
 }
-
-
-.gallery-modal-content > img {
-    width: 100%;
-    max-height: 450px;
-
-    object-fit: contain;
-
-    border-radius: 15px;
+.gallery-modal-content > img{
+    width:100%;
+    border-radius:15px;
 }
-
-
-.gallery-information h2 {
-    font-size: 30px;
-    margin-top: 20px;
+.gallery-information h2{
+    margin:25px 0 12px;
+    font-size:clamp(26px,5vw,36px);
 }
-
-
-.gallery-information p {
-    line-height: 1.7;
+.gallery-information p{
+    font-size:17px;
+    line-height:1.8;
 }
-
-
-.gallery-facts {
-    margin-top: 20px;
-
-    padding: 15px;
-
-    border-radius: 12px;
-
-    background: rgba(255, 255, 255, 0.08);
-
-    text-align: left;
+.gallery-facts p{
+    margin:15px 0;
+    padding:22px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:15px;
 }
-
-
-.gallery-close {
-    position: absolute;
-
-    top: 10px;
-    right: 15px;
-
-    width: 40px;
-    height: 40px;
-
-    border: none;
-    border-radius: 50%;
-
-    background: rgba(0, 0, 0, 0.7);
-
-    color: white;
-
-    font-size: 28px;
-
-    cursor: pointer;
-
-    z-index: 2;
+.gallery-facts strong{
+    display:block;
+    margin-bottom:8px;
+    font-size:18px;
 }
-
-
-.gallery-close:hover {
-    background: rgba(255, 255, 255, 0.2);
+.gallery-close{
+    position:fixed;
+    top:18px;
+    left:20px;
+    width:40px;
+    height:40px;
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:50%;
+    background:rgba(255,255,255,0.08);
+    color:#fff;
+    font-size:25px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+}
+.gallery-close:hover{
+    background:#fff;
+    color:#05070f;
+}
+@media(max-width:768px){
+    .gallery-modal{top:110px;}
+    .gallery-close{top:15px;left:15px;}
 }
 #logoutBtn {
     background: transparent;
@@ -2132,13 +2070,6 @@ background: rgba(255, 255, 255, 0.045);
     opacity: 0.90;
     font-weight: 600;
 }
-
-.dashboard-card strong {
-    color: #ffffff;
-    font-size: 30px;
-    font-weight: 700;
-}
-
 
 /* ---------- PROGRESS BAR ---------- */
 
