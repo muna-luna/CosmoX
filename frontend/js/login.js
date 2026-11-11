@@ -1,5 +1,5 @@
 // ===============================
-// COSMOX Login Page
+// CosmoX Login Page
 // ===============================
 
 const loginForm = document.getElementById("loginForm");
@@ -44,7 +44,7 @@ loginForm.addEventListener("submit", async function (event) {
         document.getElementById("loginMessage");
 
 
-    message.textContent = "Connecting to COSMOX...";
+    message.textContent = "Connecting to CosmoX...";
 
 
     try {
@@ -109,7 +109,7 @@ loginForm.addEventListener("submit", async function (event) {
         console.error(error);
 
         message.textContent =
-            "Unable to connect to COSMOX server.";
+            "Unable to connect to CosmoX server.";
 
     }
 
@@ -180,7 +180,7 @@ if (forgotPasswordLink) {
                 );
 
                 loginMessage.textContent =
-                    "Unable to connect to COSMOX server.";
+                    "Unable to connect to CosmoX server.";
 
             }
 

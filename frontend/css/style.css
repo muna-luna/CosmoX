@@ -24,6 +24,7 @@ nav{
     padding:20px 60px;
     background:#111827;
     border-bottom:1px solid rgba(255,255,255,0.1);
+    min-height:80px;
 backdrop-filter:blur(10px);
 position: fixed;
 top: 0;
@@ -153,6 +154,7 @@ button:hover{
 nav h2{
     font-size:32px;
     letter-spacing:2px;
+    margin-left:45px;
 }
 
 .planets{
@@ -684,9 +686,9 @@ html {
 .back-button {
   position: fixed;
   top: 20px;
-  left: 20px;
-  width: 42px;
-  height: 42px;
+  left: 12px;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -695,7 +697,7 @@ html {
   color: white;
   background: rgba(255,255,255,0.08);
   border: 1px solid rgba(255,255,255,0.2);
-  font-size: 28px;
+  font-size: 24px;
   z-index: 9999;
   cursor: pointer;
 }
@@ -729,7 +731,7 @@ html {
 
 }
 /* =========================================
-   COSMOX GALLERY - PROFESSIONAL POPUP
+   CosmoX GALLERY - PROFESSIONAL POPUP
 ========================================= */
 
 /* Gallery cards */
@@ -754,7 +756,7 @@ html {
     display:none;
     position:fixed;
     inset:0;
-    top:80px;
+    top:72px;
     z-index:1001;
     overflow-y:auto;
     background:#05070f;
@@ -793,15 +795,15 @@ html {
 }
 .gallery-close{
     position:fixed;
-    top:18px;
-    left:20px;
-    width:40px;
-    height:40px;
+    top:22px;
+    left:10px;
+    width:30px;
+    height:30px;
     border:1px solid rgba(255,255,255,0.15);
     border-radius:50%;
     background:rgba(255,255,255,0.08);
     color:#fff;
-    font-size:25px;
+    font-size:18px;
     cursor:pointer;
     display:flex;
     align-items:center;
@@ -836,7 +838,7 @@ html {
 
 
  /* =========================================
-   COSMOX PROFESSIONAL EXPLORER DASHBOARD
+   CosmoX PROFESSIONAL EXPLORER DASHBOARD
 ========================================= */
 
 .dashboard {
@@ -1586,7 +1588,7 @@ html {
 }
 
 /* =========================================
-   COSMOX FINAL EXPLORATION HISTORY
+   CosmoX FINAL EXPLORATION HISTORY
 ========================================= */
 
 .history-box {
@@ -1834,7 +1836,7 @@ background: rgba(255, 255, 255, 0.045);
 }
 
 /* =========================================
-   COSMOX DASHBOARD MOBILE RESPONSIVE
+   CosmoX DASHBOARD MOBILE RESPONSIVE
 ========================================= */
 
 @media (max-width: 600px) {
@@ -1947,7 +1949,7 @@ background: rgba(255, 255, 255, 0.045);
 
 }
 /* =========================================
-   COSMOX DASHBOARD - VISIBILITY POLISH
+   CosmoX DASHBOARD - VISIBILITY POLISH
 ========================================= */
 
 /* Main dashboard background separation */
@@ -2343,8 +2345,26 @@ background: rgba(255, 255, 255, 0.045);
   align-items: center;
 }
 
-/* Back to COSMOX লেখা উজ্জ্বল */
+/* Back to CosmoX লেখা উজ্জ্বল */
 .login-page a[href*="index"] {
   color: #ffffff !important;
   background: rgba(10, 25, 50, 0.65);
+}
+@media(max-width:768px){
+    nav h2{margin-left:0;}
+}
+body:has(.gallery-modal[style*="flex"]),
+body:has(.gallery-modal[style*="block"]),
+body:has(.gallery-modal.active),
+body:has(.gallery-modal.show),
+body:has(.gallery-modal.open){
+    overflow:hidden;
+}
+@media(min-width:769px){
+    body:has(.gallery-modal[style*="flex"]) nav > :first-child,
+    body:has(.gallery-modal[style*="block"]) nav > :first-child,
+    body:has(.gallery-modal.active) nav > :first-child,
+    body:has(.gallery-modal.show) nav > :first-child{
+        margin-left:35px;
+    }
 }

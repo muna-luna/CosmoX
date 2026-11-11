@@ -1,5 +1,5 @@
 // ===============================
-// COSMOX Signup
+// CosmoX Signup
 // ===============================
 
 const signupForm = document.getElementById("signupForm");
@@ -75,7 +75,7 @@ signupForm.addEventListener("submit", async function (event) {
         console.error(error);
 
         message.textContent =
-            "Unable to connect to COSMOX server.";
+            "Unable to connect to CosmoX server.";
 
     }
 

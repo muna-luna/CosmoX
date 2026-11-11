@@ -766,9 +766,9 @@ app.post("/api/forgot-password", authLimiter, async (req, res) => {
 
         // Send email
         await transporter.sendMail({
-            from: `"COSMOX" <${process.env.EMAIL_USER}>`,
+            from: `"CosmoX" <${process.env.EMAIL_USER}>`,
             to: user.email,
-            subject: "COSMOX Password Reset Request",
+            subject: "CosmoX Password Reset Request",
             html: `
                 <h2>Password Reset Request</h2>
                 <p>Hi ${user.name},</p>
@@ -1654,7 +1654,7 @@ app.use((req, res) => {
 app.listen(PORT, () => {
 
     console.log(
-        `🚀 COSMOX Server running at http://localhost:${PORT}`
+        `🚀 CosmoX Server running at http://localhost:${PORT}`
     );
 
 });

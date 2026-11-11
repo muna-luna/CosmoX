@@ -155,7 +155,7 @@ if (resetForm) {
                 );
 
                 resetMessage.textContent =
-                    "Unable to connect to COSMOX server.";
+                    "Unable to connect to CosmoX server.";
 
             }
 

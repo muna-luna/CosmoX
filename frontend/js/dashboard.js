@@ -13,7 +13,7 @@ window.addEventListener("pageshow", function (event) {
 
 });
 // ===============================
-// COSMOX Explorer Dashboard
+// CosmoX Explorer Dashboard
 // ===============================
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -508,7 +508,7 @@ if (favoriteGallery) {
                 <p class="no-exploration">
 
                     🌌 No explorations yet.
-                    Start exploring COSMOX!
+                    Start exploring CosmoX!
 
                 </p>
 
@@ -743,7 +743,7 @@ if (editProfileForm) {
                 console.error("Profile update error:", error);
 
                 editProfileMessage.textContent =
-                    "Unable to connect to COSMOX server.";
+                    "Unable to connect to CosmoX server.";
 
             }
 

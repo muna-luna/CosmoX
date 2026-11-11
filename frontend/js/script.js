@@ -1,5 +1,5 @@
 // ===============================
-// COSMOX - Main JavaScript
+// CosmoX - Main JavaScript
 // ===============================
 
 // Toast notification (alert-এর বদলে)
@@ -175,40 +175,17 @@ if (topBtn) {
 
 }
 
-
-// ===============================
+// =================================
 // Open Planet Details
-// ===============================
-// NOTE (fixed): removed the fetch("/api/explorations") call that used
-// to run here. It was saving the exploration a SECOND time on top of
-// the "AUTO SAVE EXPLORATION HISTORY" block below (which runs when
-// planet-details.html loads). That caused duplicate history entries
-// and inconsistent localStorage state. Now this function only checks
-// login and redirects — the actual save happens once, on the details
-// page itself.
+// =================================
+// Login is not required to view details.
+// Exploration history is saved on the details page itself.
 
 function openPlanet(planet) {
 
-    const user = JSON.parse(
-        localStorage.getItem("cosmoxUser")
-    );
-
-
-    // User is not logged in
-    if (!user || !user.id) {
-
-        window.location.href = "login.html";
-
-        return;
-
-    }
-
-
     // Open Planet Details Page
-    // (exploration is saved automatically once that page loads)
     window.location.href =
         `planet-details.html?planet=${encodeURIComponent(planet)}`;
-
 }
 
 
@@ -757,7 +734,7 @@ document
 
 
                     alert(
-                        "Unable to connect to COSMOX server."
+                        "Unable to connect to CosmoX server."
                     );
 
                 }
@@ -932,7 +909,7 @@ document
 
 
                     alert(
-                        "Unable to connect to COSMOX server."
+                        "Unable to connect to CosmoX server."
                     );
 
                 }
@@ -1105,7 +1082,7 @@ document
 
 
                     alert(
-                        "Unable to connect to COSMOX server."
+                        "Unable to connect to CosmoX server."
                     );
 
                 }
