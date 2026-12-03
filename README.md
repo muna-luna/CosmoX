@@ -3,7 +3,12 @@
 A full-stack space exploration web app built with **Node.js, Express.js and MongoDB**. Explore planets and space missions, browse a gallery, take a quiz, and save your favorites after signing in.
 
 **Live Demo:** https://cosmox-qcey.onrender.com/pages/index.html
+## Screenshots
 
+![Home](home.png)
+![Dashboard](dashboard.png)
+![Planets](planets.png)
+![Missions](missions.png)
 ## Features
 
 **Explore**
