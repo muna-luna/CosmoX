@@ -3,14 +3,14 @@ const path = require("path");
 const bcrypt = require("bcrypt");
 const fs = require("fs");
 const mongoose = require("mongoose");
-const nodemailer = require("nodemailer");
+const { Resend } = require("resend");
 const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
 const validator = require("validator");
 const rateLimit = require("express-rate-limit");
 
 require("dotenv").config();
-
+const resend = new Resend(process.env.RESEND_API_KEY);
 const app = express();
 console.log("MONGO_URI loaded:", !!process.env.MONGO_URI);
 mongoose
@@ -140,17 +140,7 @@ function verifyToken(req, res, next) {
     }
 
 }
-// ==========================================
-// EMAIL TRANSPORTER SETUP
-// ==========================================
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
 // ==========================================
 // RATE LIMITER (for login/signup)
 // ==========================================
@@ -760,23 +750,31 @@ app.post("/api/forgot-password", authLimiter, async (req, res) => {
 
         await user.save();
 
-        // Build reset link
-        const resetLink =
-            `http://localhost:3000/reset-password.html?token=${resetToken}`;
+    // Build reset link
+const baseUrl = process.env.BASE_URL || "http://localhost:3000";
+const resetLink = `${baseUrl}/pages/reset-password.html?token=${resetToken}`;
 
-        // Send email
-        await transporter.sendMail({
-            from: `"CosmoX" <${process.env.EMAIL_USER}>`,
-            to: user.email,
-            subject: "CosmoX Password Reset Request",
-            html: `
-                <h2>Password Reset Request</h2>
-                <p>Hi ${user.name},</p>
-                <p>You requested to reset your password. Click the link below to set a new password:</p>
-                <p><a href="${resetLink}">${resetLink}</a></p>
-                <p>This link will expire in 1 hour. If you didn't request this, please ignore this email.</p>
-            `
-        });
+// Send email
+const { error } = await resend.emails.send({
+    from: "CosmoX <onboarding@resend.dev>",
+    to: user.email,
+    subject: "CosmoX Password Reset Request",
+    html: `
+        <h2>Password Reset Request</h2>
+        <p>Hi ${user.name},</p>
+        <p>You requested to reset your password. Click the link below to set a new password:</p>
+        <p><a href="${resetLink}">${resetLink}</a></p>
+        <p>This link will expire in 1 hour. If you didn't request this, please ignore this email.</p>
+    `
+});
+
+if (error) {
+    console.error("Resend error:", error);
+    return res.status(500).json({
+        success: false,
+        message: "Unable to send reset email."
+    });
+}
 
         res.json({
             success: true,

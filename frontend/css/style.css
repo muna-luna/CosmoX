@@ -2297,16 +2297,17 @@ background: rgba(255, 255, 255, 0.045);
 .login-page a[href*="index"] {
   display: block;
   text-align: center;
-  margin-top: 18px;
-  padding: 10px 16px;
-  border: 1px solid #7dc4ff;
-  border-radius: 25px;
+  margin-top: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .login-page a[href*="index"]:hover {
-  background: #4da3ff;
-  color: #ffffff !important;
-  text-decoration: none;
+  background: none;
+  text-decoration: underline;
 }
 /* Password চোখের বাটন ঠিক করা */
 .password-box {
@@ -2320,7 +2321,11 @@ background: rgba(255, 255, 255, 0.045);
 }
 
 .login-card .password-box #togglePassword,
-#togglePassword {
+.login-card .password-box #toggleNewPassword,
+.login-card .password-box #toggleConfirmPassword,
+#togglePassword,
+#toggleNewPassword,
+#toggleConfirmPassword {
   width: auto !important;
   position: absolute;
   right: 12px;
@@ -2345,10 +2350,8 @@ background: rgba(255, 255, 255, 0.045);
   align-items: center;
 }
 
-/* Back to CosmoX লেখা উজ্জ্বল */
 .login-page a[href*="index"] {
-  color: #ffffff !important;
-  background: rgba(10, 25, 50, 0.65);
+  color: rgba(255, 255, 255, 0.75) !important;
 }
 @media(max-width:768px){
     nav h2{margin-left:0;}
@@ -2367,4 +2370,20 @@ body:has(.gallery-modal.open){
     body:has(.gallery-modal.show) nav > :first-child{
         margin-left:35px;
     }
+}
+.login-card .login-options {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin: 10px 0 18px;
+}
+
+.login-card .login-options label {
+  margin: 0;
+}
+
+.login-card .login-options a {
+  margin-left: auto;
+  white-space: nowrap;
 }
